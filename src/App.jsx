@@ -17,7 +17,7 @@ function App() {
           <Route path="/calculator" element={<Calculator />} />
           <Route path="/todolist" element={<Todolist/>} />
           <Route path="/pokemons" element={<Pokecall/>} />
-          <Route path="/login" element = {<Login/>} />
+          <Route path="/login" element = {<>login coming soon</>} />
         </Routes>
       </div>
     </div>
