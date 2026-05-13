@@ -1,10 +1,11 @@
 import Navbar from "./Components/Navbar/Navbar";
 import { Route, Routes } from "react-router-dom";
-import Home from "./Components/Home/Home";
-import About from "./Components/About/About";
-import Calculator from "./Components/Calculator/Calculator";
-import Todolist from "./Components/Todolist/Todolist";
-import Pokecall from "./Components/Pokemons/Pokecall";
+import Home from "./Pages/Home/Home";
+import About from "./Pages/About/About";
+import Calculator from "./Pages/Calculator/Calculator";
+import Todolist from "./Pages/Todolist/Todolist";
+import Pokecall from "./Pages/Pokemons/Pokecall";
+
 function App() {
   return (
     <div>
@@ -16,6 +17,7 @@ function App() {
           <Route path="/calculator" element={<Calculator />} />
           <Route path="/todolist" element={<Todolist/>} />
           <Route path="/pokemons" element={<Pokecall/>} />
+          <Route path="/login" element = {<Login/>} />
         </Routes>
       </div>
     </div>
