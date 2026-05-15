@@ -5,7 +5,7 @@ import About from "./Pages/About/About";
 import Calculator from "./Pages/Calculator/Calculator";
 import Todolist from "./Pages/Todolist/Todolist";
 import Pokecall from "./Pages/Pokemons/Pokecall";
-
+import Login from "./Pages/Login/login";
 function App() {
   return (
     <div>
@@ -17,7 +17,7 @@ function App() {
           <Route path="/calculator" element={<Calculator />} />
           <Route path="/todolist" element={<Todolist/>} />
           <Route path="/pokemons" element={<Pokecall/>} />
-          <Route path="/login" element = {<>login coming soon</>} />
+          <Route path="/login" element = {<Login/>} />
         </Routes>
       </div>
     </div>
