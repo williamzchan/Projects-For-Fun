@@ -5,7 +5,7 @@ import About from "./Pages/About/About";
 import Calculator from "./Pages/Calculator/Calculator";
 import Todolist from "./Pages/Todolist/Todolist";
 import Pokecall from "./Pages/Pokemons/Pokecall";
-import Login from "./Pages/Login/login";
+import Login from "./Pages/Login/Login";
 function App() {
   return (
     <div>
