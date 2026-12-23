@@ -1,0 +1,9 @@
+.mo { max-width: 960px; margin: 0 auto; padding: 24px 16px; text-align: left; font-variant-numeric: tabular-nums; }
+.mo-note { border-left: 3px solid #b7791f; padding-left: 12px; }
+.mo-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 24px 0; }
+.mo-stats dt { font-size: 0.85rem; opacity: 0.7; }
+.mo-stats dd { margin: 4px 0 0; font-size: 1.25rem; font-weight: 600; }
+.mo-scroll { overflow-x: auto; }
+.mo table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.mo th, .mo td { padding: 10px 12px; border-bottom: 1px solid rgba(128,128,128,0.3); text-align: right; }
+.mo th:nth-child(2), .mo th:nth-child(3), .mo td:nth-child(3) { text-align: left; }

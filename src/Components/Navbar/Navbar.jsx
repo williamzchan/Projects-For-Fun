@@ -12,6 +12,7 @@ export default function Navbar() {
         <CustomLink to="/todolist">To-do-list</CustomLink>
         <CustomLink to="/pokemons">Pokemon</CustomLink>
         <CustomLink to="/login">Login</CustomLink>
+        <CustomLink to="/momentum">Momentum</CustomLink>
       </ul>
     </nav>
   )
