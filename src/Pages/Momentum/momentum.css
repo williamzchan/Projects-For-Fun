@@ -7,3 +7,4 @@
 .mo table { width: 100%; border-collapse: collapse; white-space: nowrap; }
 .mo th, .mo td { padding: 10px 12px; border-bottom: 1px solid rgba(128,128,128,0.3); text-align: right; }
 .mo th:nth-child(2), .mo th:nth-child(3), .mo td:nth-child(3) { text-align: left; }
+.mo .mo-prices th:first-child { text-align: left; }
