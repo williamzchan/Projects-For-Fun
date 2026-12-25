@@ -1,77 +1,69 @@
-import { sampleRankings as rows } from './sampleData';
-import { usePrices, type PriceData } from './usePrices';
+import { sampleRankings } from './sampleData';
+import { rankStocks } from './rankStocks';
+import type { RankedStock } from './types';
+import { usePrices } from './usePrices';
 import './momentum.css';
 
 const pct = (v: number) => `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`;
 
-function Prices({ data }: { data: PriceData }) {
-  const latest = data.stocks.map((s) => s.closes[s.closes.length - 1][0]).sort().pop();
-  return (
-    <main className="mo">
-      <h1>S&amp;P 500 prices</h1>
-      <p role="note" className="mo-note">
-        Private local data from Alpaca. Momentum rankings arrive in Sprint 3.
-      </p>
-      <p>
-        {data.stocks.length} stocks loaded, {data.missing.length} missing. Latest trading day: {latest}.
-        Fetched {new Date(data.fetchedAt).toLocaleString()}.
-      </p>
-      <div className="mo-scroll">
-        <table className="mo-prices">
-          <thead>
-            <tr>
-              {['Ticker', 'Company', 'Last close', 'Date'].map((h) => (
-                <th key={h} scope="col">{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {data.stocks.map((s) => {
-              const [date, close] = s.closes[s.closes.length - 1];
-              return (
-                <tr key={s.ticker}>
-                  <th scope="row">{s.ticker}</th>
-                  <td>{s.company}</td>
-                  <td>${close.toFixed(2)}</td>
-                  <td>{date}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </main>
-  );
-}
-
 export default function Momentum() {
   const prices = usePrices();
   if (prices.status === 'loading') return <p role="status">Loading prices…</p>;
-  if (prices.status === 'ready') return <Prices data={prices.data} />;
+  if (prices.status === 'ready') {
+    const { ranked, decisionDate } = rankStocks(prices.data);
+    return (
+      <Dashboard
+        rows={ranked}
+        analyzed={prices.data.stocks.length}
+        date={decisionDate}
+        updated={new Date(prices.data.fetchedAt).toLocaleDateString()}
+        note="Private local data from Alpaca."
+      />
+    );
+  }
   return (
     <>
       {prices.status === 'error' && <p role="alert">{prices.message}</p>}
-      <SampleDashboard />
+      <Dashboard
+        rows={sampleRankings}
+        analyzed={sampleRankings.length}
+        date="Sample"
+        updated="Not connected"
+        note="Sample data with made-up companies."
+      />
     </>
   );
 }
 
-function SampleDashboard() {
+interface Props {
+  rows: RankedStock[];
+  analyzed: number;
+  date: string;
+  updated: string;
+  note: string;
+}
+
+function Dashboard({ rows, analyzed, date, updated, note }: Props) {
   const positive = rows.filter((r) => r.score > 0).length;
   const stats: [string, string][] = [
-    ['Stocks analyzed', String(rows.length)],
+    ['Stocks analyzed', String(analyzed)],
     ['Qualifying stocks', String(rows.length)],
     ['Positive momentum', `${positive} of ${rows.length}`],
     ['Top stock', rows[0]?.ticker ?? 'None'],
-    ['Analysis date', 'Sample'],
-    ['Last data update', 'Not connected'],
+    ['Analysis date', date],
+    ['Last data update', updated],
   ];
 
   return (
     <main className="mo">
       <h1>Momentum rankings</h1>
       <p role="note" className="mo-note">
-        Sample data with made-up companies. Not investment advice.
+        {note} Not investment advice.
+      </p>
+      <p>
+        Score is the average of the 6-month and 12-month returns. Both stop one month before the
+        analysis date, so the latest month is skipped. Price is the close on the analysis date.
+        The table shows the top 25.
       </p>
       <dl className="mo-stats">
         {stats.map(([label, value]) => (
@@ -91,7 +83,7 @@ function SampleDashboard() {
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
+            {rows.slice(0, 25).map((r) => (
               <tr key={r.ticker}>
                 <td>{r.rank}</td>
                 <th scope="row">{r.ticker}</th>
