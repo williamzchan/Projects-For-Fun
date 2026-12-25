@@ -1,10 +1,11 @@
 import { sampleRankings } from './sampleData';
+import { useState } from 'react';
+import RankingsTable from './RankingsTable';
+import StockDetail from './StockDetail';
 import { rankStocks } from './rankStocks';
 import type { RankedStock } from './types';
 import { usePrices } from './usePrices';
 import './momentum.css';
-
-const pct = (v: number) => `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`;
 
 export default function Momentum() {
   const prices = usePrices();
@@ -14,6 +15,7 @@ export default function Momentum() {
     return (
       <Dashboard
         rows={ranked}
+        history={prices.data.stocks}
         analyzed={prices.data.stocks.length}
         date={decisionDate}
         updated={new Date(prices.data.fetchedAt).toLocaleDateString()}
@@ -37,13 +39,16 @@ export default function Momentum() {
 
 interface Props {
   rows: RankedStock[];
+  history?: { ticker: string; closes: [string, number][] }[];
   analyzed: number;
   date: string;
   updated: string;
   note: string;
 }
 
-function Dashboard({ rows, analyzed, date, updated, note }: Props) {
+function Dashboard({ rows, history, analyzed, date, updated, note }: Props) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const stock = rows.find((r) => r.ticker === selected);
   const positive = rows.filter((r) => r.score > 0).length;
   const stats: [string, string][] = [
     ['Stocks analyzed', String(analyzed)],
@@ -63,7 +68,7 @@ function Dashboard({ rows, analyzed, date, updated, note }: Props) {
       <p>
         Score is the average of the 6-month and 12-month returns. Both stop one month before the
         analysis date, so the latest month is skipped. Price is the close on the analysis date.
-        The table shows the top 25.
+        Select a ticker for details.
       </p>
       <dl className="mo-stats">
         {stats.map(([label, value]) => (
@@ -73,30 +78,15 @@ function Dashboard({ rows, analyzed, date, updated, note }: Props) {
           </div>
         ))}
       </dl>
-      <div className="mo-scroll">
-        <table>
-          <thead>
-            <tr>
-              {['Rank', 'Ticker', 'Company', 'Price', '6-month', '12-month', 'Score'].map((h) => (
-                <th key={h} scope="col">{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(0, 25).map((r) => (
-              <tr key={r.ticker}>
-                <td>{r.rank}</td>
-                <th scope="row">{r.ticker}</th>
-                <td>{r.company}</td>
-                <td>${r.price.toFixed(2)}</td>
-                <td>{pct(r.momentum6m)}</td>
-                <td>{pct(r.momentum12m)}</td>
-                <td>{pct(r.score)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {stock && (
+        <StockDetail
+          stock={stock}
+          total={rows.length}
+          closes={history?.find((h) => h.ticker === stock.ticker)?.closes}
+          onClose={() => setSelected(null)}
+        />
+      )}
+      <RankingsTable rows={rows} onSelect={setSelected} />
     </main>
   );
 }

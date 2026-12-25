@@ -8,3 +8,9 @@
 .mo th, .mo td { padding: 10px 12px; border-bottom: 1px solid rgba(128,128,128,0.3); text-align: right; }
 .mo th:nth-child(2), .mo th:nth-child(3), .mo td:nth-child(3) { text-align: left; }
 .mo .mo-prices th:first-child { text-align: left; }
+.mo-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 12px; }
+.mo button { font: inherit; background: none; border: 0; padding: 0; margin: 0; color: inherit; cursor: pointer; }
+.mo button:focus-visible { outline: 2px solid currentColor; }
+.mo td button, .mo tbody th button, .mo .mo-close { text-decoration: underline; }
+.mo-detail { border: 1px solid rgba(128,128,128,0.5); border-radius: 8px; padding: 16px; margin-bottom: 24px; background: #fff; color: #111; }
+.mo-chart { height: 320px; }
