@@ -1,17 +1,47 @@
-# React + Vite
+# Sandbox
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A sandbox site for my side projects, built with React and Vite.
 
-Currently, two official plugins are available:
+## Projects
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Calculator**
+- **To-do list**
+- **Pokémon**
+- **Momentum:** ranks S&P 500 stocks by 6- and 12-month momentum (login required, not investment advice)
 
-## Expanding the ESLint configuration
+## Tech
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React, React Router, Vite, Firebase, TypeScript (Momentum) and Vercel.
 
-##profile test
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Momentum data (optional)
+
+The live site shows sample data. To see real prices locally, add your Alpaca keys to `.env.local`:
+
+```
+ALPACA_KEY_ID=your-key-id
+ALPACA_SECRET_KEY=your-secret
+```
+
+Then fetch the prices:
+
+```bash
+npx tsx --env-file=.env.local scripts/fetchPrices.ts
+```
+
+Never commit `.env.local` or `local-data/`.
+
+## Test
+
+```bash
+npx tsx --test tests/rankStocks.test.ts
+```
 
 #Site link
 
