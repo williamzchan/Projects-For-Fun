@@ -43,6 +43,8 @@ Never commit `.env.local` or `local-data/`.
 npx tsx --test tests/rankStocks.test.ts
 ```
 
+## Misc.
+
 #Site link
 
 williamfun.vercel.app
